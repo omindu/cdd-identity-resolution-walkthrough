@@ -126,9 +126,11 @@ button{font-family:inherit}
 .sys{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mid);margin-bottom:8px}
 .sb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:2px 10px;font-weight:600;font-size:12.5px;white-space:nowrap}
 .sb.anon{border-style:dashed}
+.sb svg{width:13px;height:13px;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ph h3{font-size:22px;margin-bottom:6px}
 .note{color:var(--mid);max-width:78ch;margin:0}
-.note b{color:var(--ink);font-weight:600}
+.note b,.hlead b{color:var(--ink);font-weight:600}
 
 /* Stage */
 .stage{display:grid;gap:20px;margin-top:22px}
@@ -142,10 +144,10 @@ button{font-family:inherit}
 table{width:100%;border-collapse:collapse}
 .recs{font-size:13px;table-layout:fixed}
 .recs th,.recs td{text-align:left;padding:8px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
-.recs thead th{border-bottom:2px solid var(--ink);font-weight:600;vertical-align:bottom}
+.recs thead th{border-bottom:2px solid var(--ink);font-weight:600;vertical-align:top}
 .recs thead th:first-child{width:25%}
 .recs thead code{display:block;font-size:11.5px;color:var(--mid);font-weight:400;margin-top:4px}
-.recs tbody th{font-weight:500;color:var(--mid)}
+.recs tbody th{font-weight:500;color:var(--mid);padding-right:2px}
 .recs tbody th::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;vertical-align:.08em;border-radius:50%;background:var(--line)}
 .recs td{overflow-wrap:break-word}
 .recs td.none{color:var(--mid);font-style:italic}
@@ -347,7 +349,7 @@ dialog#lb::backdrop{background:rgba(5,10,28,.82)}
   <div class="panel" role="tabpanel" id="p-u0" aria-labelledby="t-u0"><div class="hg">
     <div>
       <h3>Rules and thresholds decide every match</h3>
-      <p class="hlead">Two settings decide whether two profiles are the same customer. These are the values used in every scenario below.</p>
+      <p class="hlead">Two settings decide whether two profiles are <b>the same customer</b>. These are <b>the values used in every scenario below</b>.</p>
       <ul class="pts">
         <li><b>Unification rules.</b> Each rule compares one attribute, in priority order. Exact rules need the same value (email, date of birth). Tolerant rules allow typos and formatting (phone, name, city): they ignore case, punctuation and word order in names, and the way a phone number is written.</li>
         <li><b>Thresholds.</b> An exact-rule match, or a score of 1.00, unifies profiles automatically. Scores from 0.75 to 0.99 go to an administrator. Below 0.75, nothing happens.</li>
@@ -364,7 +366,7 @@ dialog#lb::backdrop{background:rgba(5,10,28,.82)}
   <div class="panel" role="tabpanel" id="p-u1" aria-labelledby="t-u1" hidden><div class="hg">
     <div>
       <h3>One profile, three kinds of data</h3>
-      <p class="hlead">Every attribute belongs to one of three scopes. Application data is kept per app, so several apps can share one customer profile without seeing each other's data.</p>
+      <p class="hlead">Every attribute belongs to one of three scopes. Application data is <b>kept per app</b>, so several apps can share one customer profile <b>without seeing each other's data</b>.</p>
       <div class="scopes">
         <div class="sc idn"><h4>Identity attributes <code>identity_attributes</code></h4><p>Name, email, phone. Synced from Choreo IAM, the source of truth, so apps can't change them through CDD.</p></div>
         <div class="sc"><h4>Traits <code>traits</code></h4><p>Preferences and behaviour shared across apps, such as language, interests and pages viewed.</p></div>
@@ -387,7 +389,7 @@ dialog#lb::backdrop{background:rgba(5,10,28,.82)}
   <div class="panel" role="tabpanel" id="p-u2" aria-labelledby="t-u2" hidden><div class="hg">
     <div>
       <h3>Consent decides what each app can read</h3>
-      <p class="hlead">Attributes are grouped into consent categories, each for one purpose: profiling, personalisation or a destination. An app names the categories it needs, and CDD returns only those the customer agreed to. In this sample, the customer agreed to Personalisation and declined Marketing.</p>
+      <p class="hlead">Attributes are grouped into <b>consent categories</b>, each for one purpose: profiling, personalisation or a destination. An app names the categories it needs, and CDD returns <b>only those the customer agreed to</b>. In this sample, the customer agreed to Personalisation and declined Marketing.</p>
       <table class="ctab">
         <thead><tr><th>Sample customer's data</th><th>Web shop<small>asks for Personalisation</small></th><th>Mobile app<small>asks for Personalisation</small></th><th>Marketing export<small>asks for Marketing</small></th></tr></thead>
         <tbody>
@@ -419,7 +421,7 @@ GET /profiles/{id}?consentCategoryId={personalisation}
   <div class="panel" role="tabpanel" id="p-u3" aria-labelledby="t-u3" hidden><div class="hg">
     <div>
       <h3>Partner organizations, kept apart</h3>
-      <p class="hlead">For partner IAM and B2B, the root organization runs CDD for its business customers and partners. It shares the setup, and each organization keeps its own customer data.</p>
+      <p class="hlead">For partner IAM and B2B, the root organization runs CDD for its business customers and partners. It <b>shares the setup</b>, and each organization <b>keeps its own customer data</b>.</p>
       <div class="org">
         <div class="ob root"><h4>Your organization (root)</h4><p>Enables CDD. Defines attributes, unification rules, consent categories and matching settings.</p></div>
         <div class="oarr">↓ <b>Shares definitions, never profile data</b> ↓</div>
@@ -442,7 +444,7 @@ GET /profiles/{id}?consentCategoryId={personalisation}
   <div class="panel" role="tabpanel" id="p-u4" aria-labelledby="t-u4" hidden><div class="hg">
     <div>
       <h3>Built for application developers</h3>
-      <p class="hlead">Profiles, attributes, rules, settings, review tasks and consent all have APIs, with a separate permission for each kind of action. Paths sit under <code>/t/{organization}/cds/api/v1</code>.</p>
+      <p class="hlead">Profiles, attributes, rules, settings, review tasks and consent <b>all have APIs</b>, with <b>a separate permission for each kind of action</b>. Paths sit under <code>/t/{organization}/cds/api/v1</code>.</p>
       <div class="eps">
         <div class="ep"><code>POST /profiles/link</code><span>Link a visitor's temporary profile to the user after sign-in, from your backend.</span></div>
         <div class="ep"><code>GET /profiles/{id}</code><span>Read a profile, filtered by consent, with the app's own data on request.</span></div>
@@ -610,7 +612,7 @@ const S={
  s3:{who:'Priya Nair',sa:'Support',sb:'CRM',ida:'eed1fe4e',idb:'af800ae6',
   A:{name:'Pria Nair',email:'priya.n@fernmail.co.uk',phone:'',dob:'',city:'Leeds'},
   B:{name:'Priya Nair',email:'priya.nair@woklink.com',phone:'+44 113 496 0123',dob:'1993-09-30',city:'Leeds'}},
- s4:{who:'Daniel Okafor',sa:'Visit, no account',sb:'Sign-up',ta:'Visit (laptop)',tb:'Account (phone)',cross:true,ida:'19c25142',gid:'0028f593',
+ s4:{who:'Daniel Okafor',sa:'Visit, no account',sb:'Sign-up',ta:'Visit',tb:'Account',da:'laptop',db:'phone',cross:true,ida:'19c25142',gid:'0028f593',
   rows:[['name','Name'],['email','Email'],['phone','Phone'],['dob','Date of birth'],['city','City'],['order','Activity']],
   A:{name:'Daniel Okafor',email:'daniel.okafor@northwind.test',phone:'020 7946 0811',dob:'',city:'Croydon',order:'Viewed headphones ×3, guest order 1 Dec'},
   B:{name:'Daniel Okafor',email:'daniel.okafor@northwind.test',phone:'+442079460811',dob:'1979-06-14',city:'',order:''}}
@@ -653,7 +655,8 @@ const WHY={close:'close, not exact',contradicted:'a value that must match, such 
 const tone=e=>!e||e.skip?'':e.verdict==='AGREE'?(e.score>=1?'t-exact':'t-close'):e.verdict==='DISAGREE'?'t-diff':'';
 const vlabel=e=>e.skip?'Not needed':e.verdict==='AGREE'?`Match · ${f2(e.score)}`:e.verdict==='DISAGREE'?`Different · ${f2(e.score)}`:e.verdict==='INCONCLUSIVE'?`Inconclusive · ${f2(e.score)}`:'Not compared';
 const brk=h=>h.replace(/@/g,'@<wbr>');
-const sb=(n,anon)=>`<span class="sb${anon?' anon':''}">${esc(n)}</span>`;
+const DEV={laptop:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="10" height="7" rx="1"/><path d="M1.5 13h13"/></svg>',phone:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7.25 12h1.5"/></svg>'};
+const sb=(n,anon,dev)=>`<span class="sb${anon?' anon':''}"${dev?` title="On ${dev}"`:''}>${dev?DEV[dev]:''}${esc(n)}${dev?`<span class="vh"> (${dev})</span>`:''}</span>`;
 
 function hl(a,b){
   const n=a.length,m=b.length;
@@ -668,7 +671,7 @@ function hl(a,b){
 /* 1 Profiles */
 function tableHtml(c,R,hidden){
   const rows=c.rows||ROWS;
-  const head=`<thead><tr><th></th><th>${sb(c.ta||c.sa,c.cross)}${c.ida?`<code>${c.cross?'Temporary · ':''}${c.ida}</code>`:''}</th><th>${sb(c.tb||c.sb)}${c.idb?`<code>${c.idb}</code>`:c.cross?'<code>Permanent</code>':''}</th></tr></thead>`;
+  const head=`<thead><tr><th></th><th>${sb(c.ta||c.sa,c.cross,c.da)}${c.cross?'<code>Temporary</code>':''}${c.ida?`<code>${c.ida}</code>`:''}</th><th>${sb(c.tb||c.sb,false,c.db)}${c.idb?`<code>${c.idb}</code>`:c.cross?'<code>Permanent</code>':''}</th></tr></thead>`;
   const body=rows.map(([k,l])=>{
     const a=c.A[k]||'',b=c.B[k]||'',e=R&&R.ev.find(x=>x.attr===k),t=a&&b&&e?tone(e):'';
     const[x,y]=a&&b&&a!==b&&e&&!e.skip&&e.score>0?hl(a,b):[esc(a),esc(b)];
